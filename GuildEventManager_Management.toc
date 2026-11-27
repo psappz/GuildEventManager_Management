@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: GuildEventManager Management
+## Notes: Guild management for GuildEventManager: member files for the guild leadership, activity of the last four weeks, promotion suggestions, voluntary details of every member.
+## Author: psappz
+## Version: 0.1.0-dev
+## Dependencies: GuildEventManager
+## X-License: MIT
+## IconTexture: Interface\Icons\INV_Misc_Book_11
+
+Locales.lua
+Management.lua
+UI.lua
