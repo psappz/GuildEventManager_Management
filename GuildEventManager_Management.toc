@@ -5,6 +5,7 @@
 ## Version: 0.1.0-dev
 ## Dependencies: GuildEventManager
 ## X-License: MIT
+## X-Curse-Project-ID: 1835218
 ## IconTexture: Interface\Icons\INV_Misc_Book_11
 
 Locales.lua
