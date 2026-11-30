@@ -1,5 +1,7 @@
 # GuildEventManager Management
 
-## 0.1.0 (2026-11-27)
+## 1.0.0 (2026-11-30)
 
-- First public version.
+- **Member files** for the guild leadership, activity of the last four weeks, promotion suggestions, voluntary details.
+- Sample data for the demo mode.
+- Requires GuildEventManager 1.0.

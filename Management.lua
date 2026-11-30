@@ -20,6 +20,7 @@ M.DAY = DAY
 -- Storage (per account, kept per guild)
 ---------------------------------------------------------------------------
 function M.Data()
+  if M.demo and API.IsDemo() then return M.demo end
   local s = API.Storage(MOD)
   local g = API.GuildName() or "?"
   s.guilds = s.guilds or {}
@@ -294,3 +295,30 @@ f:SetScript("OnEvent", function(_, ev)
   end
   API.Schedule("gemMgScan", 10, function() API.SafeCall("mgScan", M.ScanRoster) end)
 end)
+
+---------------------------------------------------------------------------
+-- Demo for screenshots (/gem debug demo): sample files and details, memory only
+---------------------------------------------------------------------------
+API.On("DEMO_START", function(info)
+  local now, m = info.now, info.members
+  local DAY = 86400
+  local de = (info.lang == "deDE")
+  local d = { files = {}, self = {} }
+  local notes = de and { "Sehr zuverlässig, führt gern Gruppen.", "Neu dabei, bisher jede Woche im Raid.", "Hat Hammerfall verteidigt, als alle offline waren." }
+    or { "Very reliable, likes to lead groups.", "New, in every raid so far.", "Held Hammerfall when everyone else was offline." }
+  for i, k in ipairs(m) do
+    local rec = { v = now - i, joined = now - (120 - i * 6) * DAY }
+    if i <= 3 then rec.before = true; rec.joined = nil end
+    if i >= #m - 2 then rec.joined = now - (5 + i % 4) * DAY; rec.trial = rec.joined + 14 * DAY; rec.by = m[2] end
+    if notes[i - 1] then rec.note = notes[i - 1] end
+    d.files[k] = rec
+  end
+  local roles = de and { "Tank", "Heiler", "Schaden (Fernkampf)", "Schaden (Nahkampf)" } or { "Tank", "Healer", "Ranged damage", "Melee damage" }
+  local days = de and { "Mi, Fr, So", "Di, Do", "Wochenende", "Mo–Fr" } or { "Wed, Fri, Sun", "Tue, Thu", "Weekend", "Mon–Fri" }
+  for i = 1, math.min(#m, 10) do
+    d.self[m[i]] = { v = now - i, role = roles[(i - 1) % #roles + 1], days = days[(i - 1) % #days + 1], times = (i % 2 == 0) and "19–23" or "20–24",
+      discord = "demo" .. i }
+  end
+  M.demo = d
+end)
+API.On("DEMO_STOP", function() M.demo = nil end)
